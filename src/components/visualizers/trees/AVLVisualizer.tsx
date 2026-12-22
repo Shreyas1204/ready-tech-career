@@ -9,11 +9,12 @@ import * as htmlToImage from "html-to-image";
 import download from "downloadjs";
 
 // A Custom Node component for a clean look without connection handles
-const CustomNode = memo(({ data }: any) => (
+const CustomNode = memo(({ data }: { data: { label: string | number } }) => (
   <div className="flex items-center justify-center w-14 h-14 rounded-full bg-white text-gray-900 border-2 border-gray-900 font-bold shadow-lg">
     {data.label}
   </div>
 ));
+CustomNode.displayName = 'CustomNode';
 const nodeTypes = { bstNode: CustomNode };
 
 // A sub-component that allows us to use the useReactFlow hook for dynamic fitting

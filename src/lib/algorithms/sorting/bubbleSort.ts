@@ -10,7 +10,7 @@ export type AnimationStep = {
 export function getBubbleSortAnimations(array: number[]): AnimationStep[] {
   const animations: AnimationStep[] = [];
   const n = array.length;
-  let sortedIndices: number[] = [];
+  const sortedIndices: number[] = [];
 
   for (let i = 0; i < n - 1; i++) {
     animations.push({

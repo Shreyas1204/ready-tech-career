@@ -17,7 +17,16 @@ import ReactFlow, {
 import 'reactflow/dist/style.css';
 import dagre from 'dagre';
 import RoadmapNode from '@/components/RoadmapNode';
-import { BookOpen, Map, CheckCircle2, ArrowLeft, ArrowRight, Target } from 'lucide-react';
+import type { Roadmap, RoadmapNode as RoadmapNodeData } from '@/lib/roadmaps-data';
+import { Map, CheckCircle2, ArrowLeft, ArrowRight, Target } from 'lucide-react';
+
+interface RoadmapViewProps {
+  roadmap: Roadmap;
+  filteredNodes?: RoadmapNodeData[];
+  completedNodes: Set<string>;
+  onNodeClick: (nodeId: string) => void;
+  onNodeDetailsClick: (node: RoadmapNodeData) => void;
+}
 
 const nodeTypes = { roadmap: RoadmapNode };
 const NODE_WIDTH = 320;
@@ -61,7 +70,7 @@ const getLayoutedElements = (nodes: Node[], edges: Edge[]) => {
   return { nodes: layoutedNodes, edges, width: graphWidth, height: graphHeight };
 };
 
-export default function RoadmapView({ roadmap, completedNodes, onNodeClick, onNodeDetailsClick }: any) {
+export default function RoadmapView({ roadmap, completedNodes, onNodeClick, onNodeDetailsClick }: RoadmapViewProps) {
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
   const [graphDimensions, setGraphDimensions] = useState({ width: 0, height: 0 });
@@ -79,7 +88,7 @@ export default function RoadmapView({ roadmap, completedNodes, onNodeClick, onNo
   useEffect(() => {
     if (!roadmap || !roadmap.nodes) return;
 
-    const initialNodes: Node[] = roadmap.nodes.map((node: any) => ({
+    const initialNodes: Node[] = roadmap.nodes.map((node: RoadmapNodeData) => ({
       id: node.id,
       type: 'roadmap',
       data: { 
@@ -96,10 +105,10 @@ export default function RoadmapView({ roadmap, completedNodes, onNodeClick, onNo
     }));
 
     const initialEdges: Edge[] = [];
-    roadmap.nodes.forEach((node: any) => {
-      if (node.prerequisites?.length > 0) {
+    roadmap.nodes.forEach((node: RoadmapNodeData) => {
+      if (node.prerequisites && node.prerequisites.length > 0) {
         node.prerequisites.forEach((prereqId: string) => {
-          if (roadmap.nodes.find((n: any) => n.id === prereqId)) {
+          if (roadmap.nodes.find((n: RoadmapNodeData) => n.id === prereqId)) {
             const isPathCompleted = completedNodes.has(prereqId);
             initialEdges.push({
               id: `e-${prereqId}-${node.id}`,

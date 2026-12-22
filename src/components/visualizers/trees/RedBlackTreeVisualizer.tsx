@@ -8,7 +8,7 @@ import VisualizerControls from "@/components/visualizers/VisualizerControls";
 import * as htmlToImage from "html-to-image";
 import download from "downloadjs";
 
-const CustomRBTNode = memo(({ data }: any) => {
+const CustomRBTNode = memo(({ data }: { data: { label: string | number; color?: string; isDoubleBlack?: boolean } }) => {
   const colorClass = data.isDoubleBlack ? 'bg-gray-700' : (data.color === 'RED' ? 'bg-red-500' : 'bg-black');
   const shapeClass = data.isDoubleBlack ? 'rounded-md' : 'rounded-full';
   return (
@@ -17,6 +17,7 @@ const CustomRBTNode = memo(({ data }: any) => {
     </div>
   );
 });
+CustomRBTNode.displayName = 'CustomRBTNode';
 const nodeTypes = { rbtNode: CustomRBTNode };
 
 const FlowInstance = ({ nodes, edges }: { nodes: Node[], edges: Edge[] }) => {

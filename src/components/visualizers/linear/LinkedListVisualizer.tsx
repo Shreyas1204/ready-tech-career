@@ -7,7 +7,16 @@ import VisualizerControls from "@/components/visualizers/VisualizerControls";
 import { Trash2, PlusCircle, Search, GitCommit, RefreshCw } from "lucide-react";
 
 // --- 1. Custom Node Component ---
-const LinkedListNode = memo(({ data }: any) => {
+interface LinkedListNodeData {
+  label: string | number;
+  isFound?: boolean;
+  isSlowPointer?: boolean;
+  isFastPointer?: boolean;
+  isTraversing?: boolean;
+  isHead?: boolean;
+}
+
+const LinkedListNode = memo(({ data }: { data: LinkedListNodeData }) => {
   // Color coding based on state
   let bgColor = "bg-white dark:bg-gray-800";
   let borderColor = "border-gray-900 dark:border-gray-400";
@@ -52,6 +61,7 @@ const LinkedListNode = memo(({ data }: any) => {
     </div>
   );
 });
+LinkedListNode.displayName = 'LinkedListNode';
 
 const nodeTypes = { linkedListNode: LinkedListNode };
 
@@ -248,7 +258,27 @@ const initialState: State = {
   speed: 800,
 };
 
-function reducer(state: State, action: any): State {
+type Action =
+  | { type: 'PLAY_PAUSE' }
+  | { type: 'SET_INPUT_VAL'; payload: string }
+  | { type: 'SET_INPUT_INDEX'; payload: string }
+  | { type: 'SET_SPEED'; payload: number }
+  | { type: 'UPDATE_STEP'; payload: number }
+  | { type: 'STEP_FORWARD' }
+  | { type: 'STEP_BACK' }
+  | { type: 'SEEK'; payload: number }
+  | { type: 'INSERT' }
+  | { type: 'INSERT_HEAD' }
+  | { type: 'INSERT_TAIL' }
+  | { type: 'DELETE' }
+  | { type: 'DELETE_HEAD' }
+  | { type: 'DELETE_TAIL' }
+  | { type: 'SEARCH' }
+  | { type: 'REVERSE' }
+  | { type: 'FIND_MIDDLE' }
+  | { type: 'RESET' };
+
+function reducer(state: State, action: Action): State {
   const startAnim = (newLogic: LinkedListLogic, steps: AnimationStep[]) => ({
       ...state, logic: newLogic, steps, currentStep: 0, isPlaying: true
   });

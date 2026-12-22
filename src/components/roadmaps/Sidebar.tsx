@@ -2,9 +2,10 @@
 
 import { Search, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import type { Roadmap } from '@/lib/roadmaps-data';
 
 interface SidebarProps {
-  roadmaps: any;
+  roadmaps: Record<string, Roadmap>;
   selectedRoadmap: string;
   setSelectedRoadmap: (key: string) => void;
   searchTerm: string;
@@ -86,7 +87,7 @@ export default function Sidebar({
 
                 {/* Roadmap List */}
                 <div className="space-y-2">
-                  {Object.entries(roadmaps).map(([key, roadmap]: [string, any]) => (
+                  {Object.entries(roadmaps).map(([key, roadmap]) => (
                     <button 
                       key={key} 
                       onClick={() => { setSelectedRoadmap(key); onClose(); }} 

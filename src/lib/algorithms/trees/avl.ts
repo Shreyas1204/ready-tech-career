@@ -61,7 +61,7 @@ export class AVLTree {
 
   insertFromArray(keys: number[]): AnimationStep[] {
     this.root = null;
-    let allAnimations: AnimationStep[] = [];
+    const allAnimations: AnimationStep[] = [];
     keys.forEach((key) => {
       allAnimations.push(...this.insert(key));
     });

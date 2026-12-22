@@ -39,7 +39,7 @@ export class RedBlackTree {
   }
 
   private leftRotate(x: RBTNode) {
-    let y = x.right;
+    const y = x.right;
     x.right = y.left;
     if (y.left !== this.NIL) y.left.parent = x;
     y.parent = x.parent;
@@ -51,7 +51,7 @@ export class RedBlackTree {
   }
 
   private rightRotate(x: RBTNode) {
-    let y = x.left;
+    const y = x.left;
     x.left = y.right;
     if (y.right !== this.NIL) y.right.parent = x;
     y.parent = x.parent;
@@ -64,7 +64,7 @@ export class RedBlackTree {
   
   insertFromArray(keys: number[]): AnimationStep[] {
     this.root = this.NIL;
-    let allAnimations: AnimationStep[] = [];
+    const allAnimations: AnimationStep[] = [];
     keys.forEach(key => {
       allAnimations.push(...this.insert(key));
     });
@@ -73,7 +73,7 @@ export class RedBlackTree {
 
   insert(key: number): AnimationStep[] {
     const animations: AnimationStep[] = [];
-    let node = new RBTNode(key, this.NIL);
+    const node = new RBTNode(key, this.NIL);
     let y = this.NIL;
     let x = this.root;
 
@@ -164,7 +164,7 @@ export class RedBlackTree {
       }));
 
       if (k.parent === k.parent.parent.left) {
-        let u = k.parent.parent.right; // Uncle
+        const u = k.parent.parent.right; // Uncle
         if (u.color === 'RED') {
           animations.push(this.createAnimationStep({ 
             message: `Case 1: Uncle ${u === this.NIL ? 'NIL' : u.key} is RED - recoloring`
@@ -192,7 +192,7 @@ export class RedBlackTree {
           this.rightRotate(k.parent.parent);
         }
       } else {
-        let u = k.parent.parent.left; // Uncle
+        const u = k.parent.parent.left; // Uncle
         if (u.color === 'RED') {
           animations.push(this.createAnimationStep({ 
             message: `Case 1: Uncle ${u === this.NIL ? 'NIL' : u.key} is RED - recoloring`
