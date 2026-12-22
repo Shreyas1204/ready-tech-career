@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ReadyTechCareer
 
-## Getting Started
+An open-access developer showcase platform — **no login required**.
 
-First, run the development server:
+## Features
+- **Coding Problems (C, C++, Java)** — Monaco editor with live Docker-sandboxed execution (no Judge0 API), per-test-case output panel, and local solved badges.
+- **Interactive DSA Visualizers** — Bubble Sort, Selection Sort, Linked List, BST, AVL Tree, and Red-Black Tree.
+- **Career Roadmaps** — Interactive learning paths with progress saved locally in `localStorage`.
+- **Temporary AI Coding Mentor** — Powered by Gemini (`gemini-2.5-flash`) with **no database**. Available both as a compact floating robot widget (bottom-right) across every page and as a full-page chat at `/chat`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Architecture (Split Live Deployment)
+
+```text
+User Browser ──▶ Vercel (Next.js App)
+                    ├── PostgreSQL (Prisma) — Problems, TestCases, anonymous Submissions
+                    ├── Gemini API — Temporary AI Chat (no DB)
+                    └── Docker Runner VPS (code-runner/) — Isolated C / C++ / Java execution
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Copy `.env.example` to `.env.local` and fill in `DATABASE_URL`, `DIRECT_URL`, and `GOOGLE_GEMINI_API_KEY` (plus `CODE_RUNNER_URL` / `CODE_RUNNER_SECRET` once your Docker runner is up).
+2. Install dependencies and generate Prisma client:
+   ```bash
+   npm install
+   npx prisma generate
+   ```
+3. Run the dev server:
+   ```bash
+   npm run dev
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploying Live
 
-## Learn More
+### 1. Deploy the Docker Code Runner on a VPS
+See [`code-runner/README.md`](./code-runner/README.md) for full instructions:
+- Build `rtc-runner:latest` from `code-runner/runner.Dockerfile`
+- Run `docker compose up -d --build` inside `code-runner/`
+- Expose port `8080` over HTTPS with Caddy
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 2. Deploy the Next.js App on Vercel
+1. Push this repo to GitHub and import it into Vercel.
+2. Add the environment variables from `.env.example` (`DATABASE_URL`, `DIRECT_URL`, `GOOGLE_GEMINI_API_KEY`, `CODE_RUNNER_URL`, `CODE_RUNNER_SECRET`, and optionally `ADMIN_SECRET`).
+3. Deploy! (`postinstall` and `build` automatically run `prisma generate` using the standard `@prisma/client` package with `rhel-openssl-3.0.x` binary target.)

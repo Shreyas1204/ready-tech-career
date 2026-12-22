@@ -1,0 +1,22 @@
+services:
+  runner-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rtc-runner-service
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    env_file:
+      - .env
+    environment:
+      - RUNNER_IMAGE=rtc-runner:latest
+      - PORT=8080
+      - MAX_CONCURRENT_JOBS=4
+      - PER_TEST_TIMEOUT_SEC=2
+      - HOST_JOB_TIMEOUT_MS=20000
+    volumes:
+      # Required so the runner service can spawn ephemeral sandbox containers
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Shared /tmp path so host Docker can bind-mount jobDir accurately
+      - /tmp:/tmp

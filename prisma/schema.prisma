@@ -1,0 +1,45 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL") 
+}
+
+model Problem {
+  id              String       @id @default(cuid())
+  title           String       @unique
+  description     String
+  difficulty      String
+  createdAt       DateTime     @default(now())
+  defaultCodeC    String
+  defaultCodeJava String
+  defaultCodeCpp  String       // changed from Python → Cpp
+  harnessC        String
+  harnessJava     String
+  harnessCpp      String       // changed from Python → Cpp
+  submissions     Submission[]
+  testCases       TestCase[]
+}
+
+model TestCase {
+  id        String  @id @default(cuid())
+  input     String
+  output    String
+  problemId String
+  problem   Problem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+}
+
+model Submission {
+  id        String   @id @default(cuid())
+  userId    String
+  code      String
+  language  String
+  status    String
+  createdAt DateTime @default(now())
+  problemId String
+  problem   Problem  @relation(fields: [problemId], references: [id], onDelete: Cascade)
+}
