@@ -67,9 +67,10 @@ export async function POST(request: Request) {
       safeHistory.shift();
     }
 
+    const modelName = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
     const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({
-      model: "gemini-2.5-flash",
+      model: modelName,
       systemInstruction:
         "You are ReadyTechCareer's friendly AI coding mentor. Help users with data structures, algorithms, C/C++/Java debugging, complexity analysis, and tech career prep. Format answers clearly in Markdown with fenced code blocks when sharing code. Keep responses concise and practical.",
     });

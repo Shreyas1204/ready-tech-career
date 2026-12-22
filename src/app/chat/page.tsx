@@ -9,7 +9,7 @@ export default function ChatPage() {
 
       <main className="container mx-auto px-4 py-8 flex-grow flex flex-col max-w-4xl">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-12 h-12 rounded-full bg-black/50 border border-primary/40 overflow-hidden shrink-0">
+          <div className="w-16 h-16 shrink-0">
             <LottieAnimation />
           </div>
           <div>

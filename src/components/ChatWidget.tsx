@@ -33,7 +33,7 @@ export default function ChatWidget() {
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-white/5 shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-white/10 overflow-hidden flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 shrink-0">
                   <LottieAnimation />
                 </div>
                 <div>
@@ -82,18 +82,22 @@ export default function ChatWidget() {
         )}
       </AnimatePresence>
 
-      {/* Compact Floating Robot Toggle Button */}
+      {/* Compact Floating Robot Toggle Button (no background circle) */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         title={isOpen ? "Close AI Helper" : "Open AI Helper"}
         aria-label={isOpen ? "Close AI Helper" : "Open AI Helper"}
-        className="group relative w-14 h-14 rounded-full bg-black/80 hover:bg-black/95 border border-primary/60 shadow-lg shadow-primary/20 hover:shadow-primary/40 hover:scale-105 transition-all flex items-center justify-center overflow-hidden backdrop-blur-md"
+        className={`group relative transition-transform duration-200 hover:scale-110 focus:outline-none flex items-center justify-center cursor-pointer ${
+          isOpen
+            ? "w-11 h-11 rounded-full bg-black/80 hover:bg-black border border-white/25 shadow-lg backdrop-blur-md"
+            : "w-20 h-20 bg-transparent drop-shadow-[0_6px_16px_rgba(16,185,129,0.35)]"
+        }`}
       >
         {isOpen ? (
-          <X className="w-6 h-6 text-white" />
+          <X className="w-5 h-5 text-white" />
         ) : (
-          <div className="w-12 h-12 pointer-events-none">
+          <div className="w-20 h-20 pointer-events-none">
             <LottieAnimation />
           </div>
         )}
